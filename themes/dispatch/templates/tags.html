@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Tags · {{ super() }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Tags</h1>
+
+<ul class="tag-cloud">
+  {% for tag, articles in tags|sort %}
+  <li>
+    <a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }} <sup>{{ articles|count }}</sup></a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

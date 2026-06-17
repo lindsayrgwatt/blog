@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Categories · {{ super() }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Categories</h1>
+
+<ul class="tag-cloud">
+  {% for cat, articles in categories|sort %}
+  <li>
+    <a href="{{ SITEURL }}/{{ cat.url }}">{{ cat }} <sup>{{ articles|count }}</sup></a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

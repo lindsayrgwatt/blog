@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block html_lang %}{{ article.lang }}{% endblock %}
+
+{% block title %}{{ article.title|striptags }} · {{ SITENAME|striptags }}{% endblock %}
+
+{% block extra_head %}
+  {% if article.description %}
+  <meta name="description" content="{{ article.description }}">
+  {% elif article.summary %}
+  <meta name="description" content="{{ article.summary|striptags }}">
+  {% endif %}
+  {% for tag in article.tags %}
+  <meta name="keywords" content="{{ tag }}">
+  {% endfor %}
+{% endblock %}
+
+{% block content %}
+<article class="article-grid" itemscope itemtype="http://schema.org/Article">
+
+  <header class="article-header">
+    <h1 class="article-title" itemprop="headline">
+      <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+    </h1>
+  </header>
+
+  <div class="article-body">
+    <div class="article-content" itemprop="articleBody">
+      {{ article.content }}
+    </div>
+
+    {% if article.prev_article or article.next_article %}
+    <nav class="article-nav" aria-label="Article navigation">
+      {% if article.prev_article %}
+      <a class="prev" href="{{ SITEURL }}/{{ article.prev_article.url }}" title="{{ article.prev_article.title|striptags }}">
+        {{ article.prev_article.title|striptags|truncate(52, True, '…') }}
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if article.next_article %}
+      <a class="next" href="{{ SITEURL }}/{{ article.next_article.url }}" title="{{ article.next_article.title|striptags }}">
+        {{ article.next_article.title|striptags|truncate(52, True, '…') }}
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+
+  <aside class="article-sidebar" role="complementary">
+
+    {% if article.date %}
+    <div class="sidebar-section">
+      <span class="sidebar-label">Published</span>
+      <time itemprop="datePublished" datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+    </div>
+    {% endif %}
+
+    {% if article.modified %}
+    {% set delta = (article.modified - article.date).days %}
+    {% if delta > 0 %}
+    <div class="sidebar-section">
+      <span class="sidebar-label">Updated</span>
+      <time itemprop="dateModified" datetime="{{ article.modified.isoformat() }}">{{ article.locale_modified }}</time>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if article.category %}
+    <div class="sidebar-section">
+      <span class="sidebar-label">Category</span>
+      <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+    </div>
+    {% endif %}
+
+    {% if article.tags %}
+    <div class="sidebar-section">
+      <span class="sidebar-label">Tags</span>
+      <ul class="tag-list">
+        {% for tag in article.tags|sort %}
+        <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if SOCIAL %}
+    <div class="sidebar-section">
+      <span class="sidebar-label">Links</span>
+      <ul class="social-list">
+        {% for name, url in SOCIAL %}
+        <li><a href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+  </aside>
+
+</article>
+{% endblock %}

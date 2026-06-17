@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set ns = namespace(current_year=None) %}
+{% for article in articles_page.object_list %}
+
+  {% if article.date.year != ns.current_year %}
+
+    {# Close previous year group #}
+    {% if ns.current_year is not none %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% set ns.current_year = article.date.year %}
+    <div class="index-year-group">
+      <div class="index-year">{{ article.date.year }}</div>
+      <ul class="index-list">
+  {% endif %}
+
+        <li class="index-item">
+          <span class="index-date">{{ article.date.strftime('%b %d') }}</span>
+          <span class="index-title">
+            <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>
+          </span>
+        </li>
+
+{% endfor %}
+
+{# Close final year group #}
+{% if ns.current_year is not none %}
+      </ul>
+    </div>
+{% endif %}
+
+{% endblock %}

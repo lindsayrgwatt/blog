@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{% block html_lang %}{{ DEFAULT_LANG }}{% endblock %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ SITENAME|striptags }}{% endblock %}</title>
+  {% if SITESUBTITLE %}
+  <meta name="description" content="{{ SITESUBTITLE }}" />
+  {% endif %}
+  <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/dispatch.css">
+  {% if FEED_ALL_ATOM %}
+  <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME|striptags }} Atom Feed">
+  {% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-container">
+      <div class="site-header-inner">
+        <a class="site-title" href="{{ SITEURL }}/{{ INDEX_URL }}">{{ SITENAME }}</a>
+        <nav>
+          <ul class="site-nav">
+            {% for title, link in LINKS %}
+            <li><a href="{{ link }}">{{ title }}</a></li>
+            {% endfor %}
+            <li><a href="{{ SITEURL }}/{{ ARCHIVES_URL }}">Archives</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="site-container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="site-footer-inner">
+        <span>{{ SITENAME }}</span>
+        <span>Powered by <a href="https://getpelican.com/" rel="nofollow">Pelican</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
