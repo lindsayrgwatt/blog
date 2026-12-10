@@ -537,3 +537,13 @@ img { max-width: 100%; height: auto; }
 
   .index-item { flex-direction: column; gap: 2px; }
 }
+
+/* -- Added for Georgia post --*/
+article table {
+    margin-bottom: 2rem;
+}
+
+article table td,
+article table th {
+    padding: 0.5rem;
+}

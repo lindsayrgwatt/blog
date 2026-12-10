@@ -36,10 +36,10 @@ SOCIAL = (
 ARTICLE_URL = 'blog/{date:%Y}/{date:%m}/{slug}/'
 ARTICLE_SAVE_AS = 'blog/{date:%Y}/{date:%m}/{slug}/index.html'
 
-STATIC_PATHS = ['images']
+STATIC_PATHS = ['images', 'audio']
 
 PLUGIN_PATHS = ['plugins']
-PLUGINS = ['image_resize']
+PLUGINS = ['image_resize', 'og_image']
 
 DEFAULT_PAGINATION = 0
 

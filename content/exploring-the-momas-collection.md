@@ -102,10 +102,3 @@ For example Marcel Duchamp's [Bicycle Wheel](https://lindsayrgwatt.com/moma/artw
 Not bad - but it is not good enough for a vector search to find the items identified as [readymade](https://www.moma.org/collection/terms/readymade) by a human curator at the MoMA.
 
 Despite these shortcomings I hope you'll give the [MoMA Explorer](https://lindsayrgwatt.com/moma/) a try. I guarantee you'll find something interesting!
-
-
-Ken Price: https://lindsayrgwatt.com/moma/artists/4734/ken-price/
-
-Josef Albers: https://lindsayrgwatt.com/moma/artists/97/josef-albers/
-
-Armchair over times - https://lindsayrgwatt.com/moma/artwork/4123/

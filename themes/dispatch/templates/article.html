@@ -13,6 +13,20 @@
   {% for tag in article.tags %}
   <meta name="keywords" content="{{ tag }}">
   {% endfor %}
+  {# Link previews (Open Graph). og_image comes from plugins/og_image.py; Image: metadata overrides it. #}
+  {% set og_image = article.image or article.og_image or "https://lindsayrgwatt.com/bg.jpg" %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ SITENAME|striptags|e }}">
+  <meta property="og:url" content="{{ SITEURL }}/{{ article.url }}">
+  <meta property="og:title" content="{{ article.title|striptags|e }}">
+  {% set og_description = (article.description or article.summary)|striptags|truncate(200, False, '…', 0) %}
+  {% if og_description %}
+  <meta property="og:description" content="{{ og_description|e }}">
+  {% endif %}
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="article:published_time" content="{{ article.date.isoformat() }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@lindsayrgwatt">
 {% endblock %}
 
 {% block content %}
